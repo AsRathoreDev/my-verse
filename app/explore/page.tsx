@@ -3,10 +3,9 @@ import VerseCard from "@/components/verses/verse-card";
 import VerseFilters from "@/components/verses/verse-filters";
 import Pagination from "@/components/common/pagination";
 import { getAllVerses } from "@/lib/verses/verse-select";
-import { CompassIcon, FileQuestionIcon } from "lucide-react";
+import { CompassIcon, SearchXIcon } from "lucide-react";
 import EmptyState from "@/components/common/empty-state";
-import { SearchXIcon } from "lucide-react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 interface ExplorePageProps {
   searchParams: Promise<{
@@ -19,12 +18,15 @@ interface ExplorePageProps {
 
 export const metadata: Metadata = {
   title: "Explore Verses",
-  description: "Discover thoughts, feelings, stories and daily logs from the MyVerse community.",
+  description:
+    "Discover thoughts, feelings, stories and daily logs from the MyVerse community.",
   openGraph: {
     title: "Explore Verses | MyVerse",
-    description: "Discover thoughts, feelings, stories and daily logs from the MyVerse community.",
+    description:
+      "Discover thoughts, feelings, stories and daily logs from the MyVerse community.",
   },
 };
+
 export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const params = await searchParams;
 

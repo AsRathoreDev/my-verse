@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 interface ProfilePageProps {
   params: Promise<{ username: string }>;
@@ -23,7 +24,9 @@ const typeIcons = {
   dailylog: CalendarIcon,
 };
 
-export async function generateMetadata({ params }: ProfilePageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProfilePageProps): Promise<Metadata> {
   const { username } = await params;
 
   return {
@@ -44,9 +47,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
     getUserStats(username),
   ]);
 
-  if (userVerses.length === 0) {
-    notFound();
-  }
+  if (userVerses.length === 0) notFound();
 
   return (
     <section className="py-12 bg-muted/20 min-h-[calc(100vh-4rem)]">
@@ -59,7 +60,13 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
             {/* Avatar */}
             <div className="size-16 rounded-full bg-primary/10 flex items-center justify-center text-2xl font-bold text-primary shrink-0 overflow-hidden">
               {stats.authorImage ? (
-                <img src={stats.authorImage} alt={username} className="w-full h-full object-cover" />
+                <Image
+                  src={stats.authorImage}
+                  alt={username}
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-cover"
+                />
               ) : (
                 stats.authorName.charAt(0).toUpperCase()
               )}
@@ -69,7 +76,6 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               <h1 className="text-2xl font-bold">{stats.authorName}</h1>
               <p className="text-muted-foreground">@{username}</p>
             </div>
-
           </div>
 
           {/* Stats Row */}
@@ -86,10 +92,10 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               <span className="text-sm text-muted-foreground">Total Votes</span>
             </div>
 
-            {/* Type breakdown */}
             <div className="flex items-center gap-2 flex-wrap">
               {Object.entries(stats.typeCounts).map(([type, count]) => {
-                const Icon = typeIcons[type as keyof typeof typeIcons] ?? FileTextIcon;
+                const Icon =
+                  typeIcons[type as keyof typeof typeIcons] ?? FileTextIcon;
                 return (
                   <Badge key={type} variant="secondary" className="gap-1">
                     <Icon className="size-3" />
@@ -102,7 +108,9 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
         </div>
 
         {/* Verses Grid */}
-        <h2 className="text-lg font-semibold mb-4">Verses by @{username}</h2>
+        <h2 className="text-lg font-semibold mb-4">
+          Verses by @{username}
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {userVerses.map((verse) => (
             <VerseCard key={verse.id} verse={verse} />

@@ -1,11 +1,7 @@
 import { z } from "zod";
 
-export const VerseTypeEnum = {
-  thought: "thought",
-  feeling: "feeling",
-  story: "story",
-  dailylog: "dailylog",
-} as const;
+export const VerseTypeEnum = ["thought", "feeling", "story", "dailylog"] as const;
+export type VerseType = typeof VerseTypeEnum[number];
 
 export const VerseSchema = z.object({
   title: z
@@ -17,7 +13,12 @@ export const VerseSchema = z.object({
     .string()
     .trim()
     .min(10, "Content kam se kam 10 characters ka hona chahiye"),
-  type: z.enum(Object.values(VerseTypeEnum) as [string, ...string[]]).catch(() => "thought"),
+  type: z
+    .string()
+    .refine((val) => VerseTypeEnum.includes(val as VerseType), {
+      message: "Ek valid format chuno",
+    })
+    .default("thought"),
   tags: z
     .string()
     .optional()
@@ -38,4 +39,5 @@ export const verseTypeOptions = [
   { value: "feeling", label: "🫀 Feeling" },
   { value: "story", label: "📖 Story" },
   { value: "dailylog", label: "🗓️ Daily Log" },
+  { value: "others", label: "✨ Others" }
 ];

@@ -17,7 +17,6 @@ export default async function EditVersePage({ params }: EditPageProps) {
 
   if (!verse) notFound();
 
-  // Sirf owner edit kar sake
   if (verse.authorId !== userId) {
     redirect(`/verse/${slug}`);
   }
@@ -25,7 +24,6 @@ export default async function EditVersePage({ params }: EditPageProps) {
   return (
     <section className="py-20 bg-muted/20 min-h-[calc(100vh-4rem)]">
       <div className="wrapper">
-
         <SectionHeader
           title="Edit Your Verse"
           icon={PencilIcon}
@@ -35,7 +33,6 @@ export default async function EditVersePage({ params }: EditPageProps) {
         <div className="max-w-2xl mx-auto mt-10">
           <VerseEditForm verse={verse} />
         </div>
-
       </div>
     </section>
   );

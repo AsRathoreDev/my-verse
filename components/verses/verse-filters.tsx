@@ -20,6 +20,7 @@ const typeFilters = [
   { value: "feeling", label: "Feeling", icon: HeartIcon },
   { value: "story", label: "Story", icon: BookOpenIcon },
   { value: "dailylog", label: "Daily Log", icon: CalendarIcon },
+  { value: "others", label: "Others", icon: LayoutGridIcon }
 ];
 
 export default function VerseFilters() {

@@ -12,7 +12,8 @@ export default function ProfileNotFound() {
         <div className="space-y-1.5">
           <h1 className="text-xl font-semibold">User not found</h1>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            This profile doesn &apos t exist or this user hasn &apost shared any verses yet.
+            This profile does not exist or this user has not shared any
+            verses yet.
           </p>
         </div>
         <Button asChild>

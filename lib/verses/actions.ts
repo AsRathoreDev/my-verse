@@ -1,13 +1,11 @@
 "use server";
 
-import { auth } from "@clerk/nextjs/server"; // ya "@clerk/nextjs/server" agar Clerk hai
 import { currentUser } from "@clerk/nextjs/server";
 import { db } from "@/db";
-import { verses } from "@/db/schema";
+import { verses, votes } from "@/db/schema";
 import { VerseSchema } from "./schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { votes } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 export type ActionState = {
@@ -20,7 +18,6 @@ export async function createVerse(
   prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  // 1. Auth check
   const user = await currentUser();
   if (!user) {
     return {
@@ -30,7 +27,6 @@ export async function createVerse(
     };
   }
 
-  // 2. Raw data nikalo
   const rawData = {
     title: formData.get("title"),
     content: formData.get("content"),
@@ -38,7 +34,6 @@ export async function createVerse(
     tags: formData.get("tags"),
   };
 
-  // 3. Validate karo
   const result = VerseSchema.safeParse(rawData);
 
   if (!result.success) {
@@ -50,7 +45,6 @@ export async function createVerse(
 
   const { title, content, type, tags } = result.data;
 
-  // 4. Slug banao
   const slug =
     title
       .toLowerCase()
@@ -60,7 +54,6 @@ export async function createVerse(
     "-" +
     Date.now().toString(36);
 
-  // 5. DB mein save karo
   try {
     await db.insert(verses).values({
       title,
@@ -82,14 +75,10 @@ export async function createVerse(
     };
   }
 
-  // 6. Cache revalidate + redirect
   revalidatePath("/explore");
   redirect(`/verse/${slug}`);
 }
 
-// ... existing imports + createVerse function
-
-// ============ UPDATE VERSE ============
 export async function updateVerse(
   verseId: number,
   prevState: ActionState,
@@ -100,7 +89,6 @@ export async function updateVerse(
     return { success: false, errors: {}, message: "Login karo pehle" };
   }
 
-  // Ownership check
   const existing = await db
     .select()
     .from(verses)
@@ -112,10 +100,13 @@ export async function updateVerse(
   }
 
   if (existing[0].authorId !== user.id) {
-    return { success: false, errors: {}, message: "Yeh tumhara verse nahi hai" };
+    return {
+      success: false,
+      errors: {},
+      message: "Yeh tumhara verse nahi hai",
+    };
   }
 
-  // Validate
   const rawData = {
     title: formData.get("title"),
     content: formData.get("content"),
@@ -154,7 +145,6 @@ export async function updateVerse(
   redirect(`/verse/${existing[0].slug}`);
 }
 
-// ============ DELETE VERSE ============
 export async function deleteVerse(verseId: number) {
   const user = await currentUser();
   if (!user) {
@@ -176,7 +166,6 @@ export async function deleteVerse(verseId: number) {
   }
 
   try {
-    // Pehle votes delete karo (foreign key constraint)
     await db.delete(votes).where(eq(votes.verseId, verseId));
     await db.delete(verses).where(eq(verses.id, verseId));
   } catch (error) {

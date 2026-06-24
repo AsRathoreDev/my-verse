@@ -1,7 +1,7 @@
 import Link from "next/link";
 import VoteButtons from "./vote-buttons";
 import { auth } from "@clerk/nextjs/server";
-import VerseMenu from "@/lib/verses/verse-menu";
+import VerseMenu from "@/components/verses/verse-menu";
 import {
     Card,
     CardHeader,
@@ -10,24 +10,21 @@ import {
     CardContent,
     CardFooter,
 } from "@/components/ui/card";
-import { Badge } from "../ui/badge";
+import { Badge } from "@/components/ui/badge";
 import {
-    ChevronUpIcon,
-    ChevronDownIcon,
     StarIcon,
     NotebookPenIcon,
     HeartIcon,
     BookOpenIcon,
     CalendarIcon,
+    SparklesIcon,
 } from "lucide-react";
-import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { InferSelectModel } from "drizzle-orm";
 import { verses } from "@/db/schema";
 
 type Verse = InferSelectModel<typeof verses>;
 
-// Type ke hisaab se icon aur color
 const typeConfig = {
     thought: {
         label: "Thought",
@@ -49,17 +46,19 @@ const typeConfig = {
         icon: CalendarIcon,
         className: "bg-teal-100 text-teal-700",
     },
+    others: {
+        label: "Daily Log",
+        icon: SparklesIcon,
+        className: "bg-teal-100 text-teal-700",
+    },
 } as const;
 
 export default async function VerseCard({ verse }: { verse: Verse }) {
-  const { userId } = await auth();
-  const isOwner = userId === verse.authorId;
+    const { userId } = await auth();
+    const isOwner = userId === verse.authorId;
 
-    // TODO: replace with actual user vote state
-    const hasVoted = false
-
-    const config = typeConfig[verse.type as keyof typeof typeConfig] ?? typeConfig.thought
-    const TypeIcon = config.icon
+    const config = typeConfig[verse.type as keyof typeof typeConfig] ?? typeConfig.thought;
+    const TypeIcon = config.icon;
 
     return (
         <Link href={`/verse/${verse.slug}`}>
@@ -81,7 +80,6 @@ export default async function VerseCard({ verse }: { verse: Verse }) {
                                     {config.label}
                                 </Badge>
 
-                                {/* Popular badge — 100+ votes */}
                                 {verse.voteCount > 100 && (
                                     <Badge className="gap-1 bg-primary text-primary-foreground text-xs">
                                         <StarIcon className="size-3 fill-current" />
@@ -107,30 +105,30 @@ export default async function VerseCard({ verse }: { verse: Verse }) {
                                 </p>
                             )}
                         </div>
-                        {/* Owner menu */}
-{isOwner && (
-  <VerseMenu verseId={verse.id} slug={verse.slug} />
-)}
 
-                        {/* Vote Buttons */}
-                        <VoteButtons
-                            verseId={verse.id}
-                            initialVoteCount={verse.voteCount}
-                        />
+                        {/* Owner Menu + Vote Buttons */}
+                        <div className="flex items-center gap-1 shrink-0">
+                            {isOwner && (
+                                <VerseMenu verseId={verse.id} slug={verse.slug} />
+                            )}
+
+                            <VoteButtons
+                                verseId={verse.id}
+                                initialVoteCount={verse.voteCount}
+                            />
+                        </div>
+
                     </div>
                 </CardHeader>
 
-                {/* Content */}
                 <CardContent>
                     <CardDescription className="line-clamp-3 text-sm leading-relaxed">
                         {verse.content}
                     </CardDescription>
                 </CardContent>
 
-                {/* Tags + Date */}
                 <CardFooter className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                        {/* tags null check — schema mein json() hai */}
                         {Array.isArray(verse.tags) && verse.tags.map((tag) => (
                             <Badge variant="secondary" key={tag} className="text-xs">
                                 #{tag}
@@ -138,7 +136,6 @@ export default async function VerseCard({ verse }: { verse: Verse }) {
                         ))}
                     </div>
 
-                    {/* Date */}
                     {verse.createdAt && (
                         <span className="text-xs text-muted-foreground shrink-0">
                             {new Date(verse.createdAt).toLocaleDateString("en-IN", {
@@ -151,5 +148,5 @@ export default async function VerseCard({ verse }: { verse: Verse }) {
 
             </Card>
         </Link>
-    )
+    );
 }

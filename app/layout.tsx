@@ -7,8 +7,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://myverse.app";
 
-
-const geistSans = Outfit({
+const outfit = Outfit({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
@@ -16,23 +15,33 @@ const geistSans = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "MyVerse — Your World in Words",
+    default: "MyVerse",
     template: "%s | MyVerse",
   },
   description:
     "Write what you think, feel what you live, share what you are. MyVerse is a text-based expression platform for thoughts, feelings, stories & daily logs.",
-  keywords: ["writing", "journaling", "thoughts", "feelings", "stories", "daily log", "self expression"],
+  keywords: [
+    "writing",
+    "journaling",
+    "thoughts",
+    "feelings",
+    "stories",
+    "daily log",
+    "self expression",
+  ],
   openGraph: {
     title: "MyVerse — Your World in Words",
-    description: "A safe space to write your thoughts, feelings, stories and daily moments.",
+    description:
+      "A safe space to write your thoughts, feelings, stories and daily moments.",
     url: BASE_URL,
     siteName: "MyVerse",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyVerse — Your World in Words",
-    description: "A safe space to write your thoughts, feelings, stories and daily moments.",
+    title: "MyVerse",
+    description:
+      "A safe space to write your thoughts, feelings, stories and daily moments.",
   },
 };
 
@@ -43,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} h-full antialiased`}>
+      <body className={`${outfit.variable} h-full antialiased`}>
         <ClerkProvider>
           <Header />
           {children}

@@ -13,7 +13,7 @@ export default async function VerseShowcase() {
   return (
     <section className="py-20 bg-muted/20">
       <div className="wrapper">
-        {/* Header */}
+
         <div className="mb-10 flex items-start justify-between gap-4">
           <SectionHeader
             title="Verse Showcase"
@@ -33,7 +33,6 @@ export default async function VerseShowcase() {
           </Button>
         </div>
 
-        {/* Cards — data hai */}
         {verseShowcase.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
             {verseShowcase.map((verse) => (
@@ -50,7 +49,6 @@ export default async function VerseShowcase() {
           />
         )}
 
-        {/* Mobile — View All button */}
         <div className="mt-8 flex justify-center sm:hidden">
           <Button variant="outline" asChild className="flex items-center gap-2">
             <Link href="/explore">

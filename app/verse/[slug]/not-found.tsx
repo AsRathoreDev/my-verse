@@ -12,7 +12,7 @@ export default function VerseNotFound() {
         <div className="space-y-1.5">
           <h1 className="text-xl font-semibold">Verse not found</h1>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            This verse doesn &apost exist or may have been removed by its author.
+            This verse does not exist or may have been removed by its author.
           </p>
         </div>
         <Button asChild>

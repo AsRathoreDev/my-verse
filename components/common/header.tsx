@@ -3,11 +3,7 @@ import Image from "next/image";
 import { CompassIcon, HomeIcon, SparklesIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { currentUser } from "@clerk/nextjs/server";
-import {
-  Show,
-  SignInButton,
-  SignUpButton,
-} from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
 import UserMenu from "./user-menu";
 import MobileMenu from "./mobile-menu";
 
@@ -16,7 +12,7 @@ const Logo = () => {
     <Link href="/" className="flex items-center gap-2 group">
       <div className="size-9 rounded-xl overflow-hidden border border-gray-200 shadow-sm bg-white">
         <Image
-          src="/logo.png"
+          src="/mv-logo.png"
           alt="MyVerse Logo"
           width={36}
           height={36}
@@ -34,14 +30,11 @@ export default async function Header() {
   const user = await currentUser();
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex h-16 items-center justify-between">
-
-          {/* Logo */}
           <Logo />
 
-          {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-1">
             <Link
               href="/"
@@ -60,9 +53,7 @@ export default async function Header() {
             </Link>
           </nav>
 
-          {/* Desktop Auth Section */}
           <div className="hidden md:flex items-center gap-2">
-
             <Show when="signed-out">
               <SignInButton>
                 <Button variant="ghost" size="sm">
@@ -85,12 +76,9 @@ export default async function Header() {
 
               <UserMenu username={user?.username} />
             </Show>
-
           </div>
 
-          {/* Mobile Menu */}
           <MobileMenu username={user?.username} />
-
         </div>
       </div>
     </header>

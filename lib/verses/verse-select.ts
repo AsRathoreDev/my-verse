@@ -23,8 +23,6 @@ export async function getVerseBySlug(slug: string) {
   return result[0] ?? null;
 }
 
-// ============ NAYA — Explore page ke liye ============
-
 interface GetAllVersesParams {
   type?: string;
   search?: string;
@@ -40,15 +38,12 @@ export async function getAllVerses({
   page = 1,
   pageSize = 12,
 }: GetAllVersesParams = {}) {
-  // Filters build karo
   const conditions: (SQL | undefined)[] = [eq(verses.isPublished, true)];
 
-  // Type filter — "all" ya undefined hone par skip
   if (type && type !== "all") {
     conditions.push(eq(verses.type, type));
   }
 
-  // Search — title ya content mein
   if (search && search.trim()) {
     conditions.push(
       or(
@@ -59,24 +54,24 @@ export async function getAllVerses({
   }
 
   const whereClause = and(...conditions);
-
-  // Sort
   const orderBy =
     sort === "popular" ? desc(verses.voteCount) : desc(verses.createdAt);
-
-  // Pagination
   const offset = (page - 1) * pageSize;
 
-  const result = await db
-    .select()
-    .from(verses)
-    .where(whereClause)
-    .orderBy(orderBy)
-    .limit(pageSize)
-    .offset(offset);
+  const [result, allMatching] = await Promise.all([
+    db
+      .select()
+      .from(verses)
+      .where(whereClause)
+      .orderBy(orderBy)
+      .limit(pageSize)
+      .offset(offset),
+    db
+      .select({ id: verses.id })
+      .from(verses)
+      .where(whereClause),
+  ]);
 
-  // Total count for pagination
-  const allMatching = await db.select().from(verses).where(whereClause);
   const totalCount = allMatching.length;
 
   return {
@@ -87,39 +82,29 @@ export async function getAllVerses({
   };
 }
 
-
-// user ke verses
 export async function getVersesByUsername(username: string) {
   const result = await db
     .select()
     .from(verses)
     .where(
-      and(
-        eq(verses.authorUsername, username),
-        eq(verses.isPublished, true)
-      )
+      and(eq(verses.authorUsername, username), eq(verses.isPublished, true))
     )
     .orderBy(desc(verses.createdAt));
 
   return result;
 }
 
-// Naya — user ke stats
 export async function getUserStats(username: string) {
   const userVerses = await db
     .select()
     .from(verses)
     .where(
-      and(
-        eq(verses.authorUsername, username),
-        eq(verses.isPublished, true)
-      )
+      and(eq(verses.authorUsername, username), eq(verses.isPublished, true))
     );
 
   const totalVerses = userVerses.length;
   const totalVotes = userVerses.reduce((sum, v) => sum + v.voteCount, 0);
 
-  // Type-wise count
   const typeCounts: Record<string, number> = {};
   userVerses.forEach((v) => {
     typeCounts[v.type] = (typeCounts[v.type] || 0) + 1;

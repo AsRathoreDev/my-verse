@@ -10,7 +10,7 @@ import { useUser, useClerk } from "@clerk/nextjs";
 interface VoteButtonsProps {
   verseId: number;
   initialVoteCount: number;
-  initialUserVote?: number; // 1, -1, ya undefined
+  initialUserVote?: number;
   size?: "sm" | "default";
 }
 

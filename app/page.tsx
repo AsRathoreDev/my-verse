@@ -1,13 +1,11 @@
 import VerseShowcase from "@/components/landing-page/verse-showcase";
 import HeroSection from "@/components/landing-page/hero-section";
 
-
 export default function Home() {
   return (
-  <div>
-    <HeroSection />
-    <VerseShowcase />
-    
-  </div>
+    <main>
+      <HeroSection />
+      <VerseShowcase />
+    </main>
   );
 }

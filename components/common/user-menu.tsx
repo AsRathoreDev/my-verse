@@ -8,16 +8,13 @@ export default function UserMenu({ username }: { username?: string | null }) {
     <UserButton>
       {username && (
         <UserButton.MenuItems>
-            {username && (
           <UserButton.Link
             label="My Profile"
             labelIcon={<UserIcon className="size-4" />}
             href={`/profile/${username}`}
           />
-            )}
         </UserButton.MenuItems>
       )}
-
     </UserButton>
   );
 }

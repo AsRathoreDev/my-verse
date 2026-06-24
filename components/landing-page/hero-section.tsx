@@ -1,9 +1,14 @@
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ArrowRightIcon, EyeIcon, RocketIcon, SparklesIcon, UsersIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRightIcon,
+  EyeIcon,
+  RocketIcon,
+  SparklesIcon,
+  UsersIcon,
+} from "lucide-react";
 import Link from "next/link";
 import StatsCard from "./stats-card";
-
 
 const LiveBadge = () => {
   return (
@@ -23,30 +28,28 @@ const LiveBadge = () => {
   );
 };
 
-
 const statsData = [
   {
     icon: RocketIcon,
     value: "1k+",
     label: "Verses Shared",
-    hasBorder: false
+    hasBorder: false,
   },
 
   {
     icon: UsersIcon,
     value: "500+",
     label: "Active Users",
-    hasBorder: true
+    hasBorder: true,
   },
 
   {
     icon: EyeIcon,
     value: "10k+",
     label: "Monthly visitors",
-    hasBorder: false
-  }
-]
-
+    hasBorder: false,
+  },
+];
 
 export default function HeroSection() {
   return (
@@ -60,32 +63,39 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-lg sm:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-            MyVerse is your personal space to write thoughts, tell stories, log your days, and express what words cam barely hold. No filters. No judgement. Just you
+            MyVerse is your personal space to write thoughts, tell stories, log
+            your days, and express what words cam barely hold. No filters. No
+            judgement. Just you
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-16 ">
-            <Button asChild size="lg"
-            className="text-base px-8 shadow-lg">
-              <Link href="/submit"><SparklesIcon className="size-5"/> Begin Your Verse </Link>
-              </Button>
+            <Button asChild size="lg" className="text-base px-8 shadow-lg">
+              <Link href="/submit">
+                <SparklesIcon className="size-5" /> Begin Your Verse{" "}
+              </Link>
+            </Button>
 
-            <Button asChild size="lg"
-            className="text-base px-8 shadow-lg" variant="secondary">
-              <Link href="/explore"> <ArrowRightIcon/>Read Other&apos;s Verse</Link>
-              </Button>
-          
+            <Button
+              asChild
+              size="lg"
+              className="text-base px-8 shadow-lg"
+              variant="secondary"
+            >
+              <Link href="/explore">
+                {" "}
+                <ArrowRightIcon />
+                Read Other&apos;s Verse
+              </Link>
+            </Button>
           </div>
 
-         <div className="grid grid-col01 sm:grid-cols-3 gap-8 sm:gap-12 mx-w-2xl w-full">
-          {
-            statsData.map((stat) => (
+          <div className="grid grid-col01 sm:grid-cols-3 gap-8 sm:gap-12 mx-w-2xl w-full">
+            {statsData.map((stat) => (
               <StatsCard key={stat.label} {...stat} />
-             
-            ))
-          }
+            ))}
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
