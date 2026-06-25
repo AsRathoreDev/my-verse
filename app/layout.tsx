@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Analytics } from "@vercel/analytics/next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://myverse.app";
 
@@ -58,6 +59,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </ClerkProvider>
+        <Analytics />
       </body>
     </html>
   );
